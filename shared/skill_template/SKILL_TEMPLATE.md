@@ -1,0 +1,38 @@
+---
+name: <subject>-final-report
+description: Reproducible report generation skill for Solar Pro 4. Reads verified experiment/results files and compiles a concise report within 20 pages.
+---
+
+# <과목명> 기말 프로젝트 보고서 작성 Skill (Solar Pro 4 재현용)
+
+## 1. 목적 및 절대 원칙
+- 이 Skill은 **Solar Pro 4**가 로컬 결과 파일만을 근거로 최종 보고서(`report/`)를 재현 생성하기 위한 지침서입니다.
+- **보고서 본문을 사람이 직접 수정하지 않고**, 문체·분량·논리가 부족하면 이 `SKILL.md` 또는 후처리 스크립트를 수정해 재생성합니다.
+
+## 2. 필수 입력 파일 확인 (누락 시 즉시 중단)
+보고서 작성 전 아래 파일이 모두 존재하는지 확인합니다. 하나라도 없거나 비어 있으면 임의로 숫자를 추정하지 말고 즉시 중단하고 누락 파일명을 보고합니다.
+- `<상대경로 1>`: 예) `experiment/counts.csv` 또는 `results/<약물명>/summary.json`
+- `<상대경로 2>`: 예) `experiment/audit.csv` 또는 `data/data_manifest.json`
+- `<상대경로 3>`: 생성된 그림 파일(`report/figures/*.png`)
+
+## 3. 수치 일관성 및 해석 규칙 (할루시네이션 방지)
+1. **근거 없는 숫자 금지**: 보고서에 기재하는 모든 수치·ID·URL·점수는 반드시 입력 파일(CSV/JSON)에 존재하는 값만 사용합니다.
+2. **과장 해석 금지**: AI 모델 예측값(`solved`, 예측 수율, ADMET, 도킹 점수 등)은 *"실험으로 검증된 약효/안전성"*이 아니라 **"모델 기준 우선 검토 후보 / 계산 예측치"**로만 표현합니다.
+3. **실패 및 한계 명시**: 예측 실패·결측·적용 범위 밖(out-of-domain) 사례를 숨기지 않고 별도 표 또는 한계 섹션에 명시합니다.
+4. **관측 vs 추론 구분** *(해당 시)*: 데이터베이스 관측 사실과 모델/경로 기반 추론을 명확히 구분합니다.
+
+## 4. 보고서 구성 및 분량 통제
+- **언어**: `<한국어 또는 영문>` *(데이터마이닝은 영문 필수)*
+- **분량**: **최대 20쪽 이하** (글을 장황하게 늘리지 말고 핵심 표와 `matplotlib`/RDKit 그림 중심으로 간결하게 작성)
+- **글자 크기**: `<기본 10.5pt / 딥러닝기초는 본문 11pt 고정>`
+- **필수 포함 섹션**:
+  1. 대상(질병·타겟 / 약물 / 조합) 선정 이유
+  2. 사용 모델·데이터베이스 및 계산 제약 고려 사항
+  3. 단계별 결과 (표 + 시각화 그림 + 구조 이미지)
+  4. 최종 후보·결론 해석
+  5. 모델 성능·한계 및 실패 분석 (필요 시 시도·실수·개선 표 포함)
+
+## 5. 생성 후 자동 검증 절차
+1. `python scripts/check_numbers.py --report report/report.md --data <결과폴더>` 실행 → 불일치 0건 확인
+2. `python scripts/md_to_docx.py report/report.md report/final.docx --font-size <11>` 실행
+3. 생성된 DOCX가 **20쪽 이하**이며 모든 그림·표가 정상 렌더링되는지 확인
