@@ -1,6 +1,9 @@
 ---
 name: <subject>-final-report
 description: Reproducible report generation skill for Solar Pro 4. Reads verified experiment/results files and compiles a concise report within 20 pages.
+recommended_model: solar-pro4
+reasoning_effort: medium
+context_window: max
 ---
 
 # <과목명> 기말 프로젝트 보고서 작성 Skill (Solar Pro 4 재현용)
@@ -28,9 +31,15 @@ description: Reproducible report generation skill for Solar Pro 4. Reads verifie
 - **표 디자인 규칙 (AI 티 방지 — 학술지 표준)**:
   - 모든 Word 표의 **제목 행(Header)만 연한 중립 회색(`#E8EAED`) + 짙은 먹색 굵은 글씨(`#1A1A1A`)**로 채우고, **본문 행은 모두 순백색(`#FFFFFF`)**으로 둔다.
   - 진한 파란색 제목 행(`#1F4E79`)이나 흰색/연파랑 교차 줄무늬(zebra striping)를 절대 쓰지 않는다.
+  - 본문 제목(H1/H2)도 진한 먹색/진회색(`#1A1A1A`/`#2D3748`)을 쓰고, 표 행 쪼개짐 방지(`w:cantSplit`)와 제목·캡션 `keep_with_next`를 적용한다.
+  - **표 행 수 상한**: 원본 CSV 전체를 그대로 덤프하지 말고, 세부 표는 **대표 10행 이하**로 요약해 20쪽 초과를 방지한다.
 - **시각화 디자인 규칙 (`scientific-visualization` 스킬 필수 참조)**:
   - 모든 보고서 그림 제작 시 **`scientific-visualization` 스킬**(`K-Dense-AI/scientific-agent-skills`, 로컬 `~/.agents/skills/scientific-visualization/SKILL.md`)을 먼저 읽고 따른다.
   - `matplotlib` 그림은 **색맹 안전 학술지 팔레트(Okabe-Ito)**, 상·우측 테두리 제거(`despine`), `layout="constrained"`, 흰색 배경, **300 DPI** 고해상도로 출력한다.
+  - Word 삽입 시 **필수 그림 전체가 빠짐없이 포함되었는지(`embedded image count == N`)** 검증하고, 너비 `6.0"~6.5"` 가운데 정렬 + 이탤릭 캡션을 붙인다.
+- **절·문단별 상세 청사진 (재현성 핵심 — 과목별 작성 필수)**:
+  - 각 과목의 `SKILL.md`에는 **"어느 절/문단에 어떤 CSV 수치·표·그림·반례를 넣을지"** 1:1 문단별 청사진(`Section-by-Section Blueprint`)을 구체적으로 명시한다. (Solar Pro 4 재현 시 결론·분량·구성 이탈을 방지하기 위함)
+  - 문단은 **1~3문장 이하**로 압축하고 과장·광고성 표현(`100%`, `완벽한` 등)을 금지한다.
 - **필수 포함 섹션**:
   1. 대상(질병·타겟 / 약물 / 조합) 선정 이유
   2. 사용 모델·데이터베이스 및 계산 제약 고려 사항
