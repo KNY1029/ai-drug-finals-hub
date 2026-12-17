@@ -28,7 +28,8 @@ description: Reproducible report generation skill for Solar Pro 4. Reads verifie
 - **표 디자인 규칙 (AI 티 방지 — 학술지 표준)**:
   - 모든 Word 표의 **제목 행(Header)만 연한 중립 회색(`#E8EAED`) + 짙은 먹색 굵은 글씨(`#1A1A1A`)**로 채우고, **본문 행은 모두 순백색(`#FFFFFF`)**으로 둔다.
   - 진한 파란색 제목 행(`#1F4E79`)이나 흰색/연파랑 교차 줄무늬(zebra striping)를 절대 쓰지 않는다.
-- **시각화 디자인 규칙 (`scientific-visualization` 표준)**:
+- **시각화 디자인 규칙 (`scientific-visualization` 스킬 필수 참조)**:
+  - 모든 보고서 그림 제작 시 **`scientific-visualization` 스킬**(`K-Dense-AI/scientific-agent-skills`, 로컬 `~/.agents/skills/scientific-visualization/SKILL.md`)을 먼저 읽고 따른다.
   - `matplotlib` 그림은 **색맹 안전 학술지 팔레트(Okabe-Ito)**, 상·우측 테두리 제거(`despine`), `layout="constrained"`, 흰색 배경, **300 DPI** 고해상도로 출력한다.
 - **필수 포함 섹션**:
   1. 대상(질병·타겟 / 약물 / 조합) 선정 이유
