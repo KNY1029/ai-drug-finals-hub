@@ -11,8 +11,8 @@ import argparse
 import re
 from pathlib import Path
 from docx import Document
-from docx.oxml import OxmlElement
-from docx.oxml.ns import qn
+from docx.oxml import OxmlElement, parse_xml
+from docx.oxml.ns import nsdecls, qn
 from docx.shared import Inches, Pt, RGBColor
 
 
@@ -50,9 +50,13 @@ def add_markdown_table(doc: Document, table_lines: list[str], font_size: float):
     for r_idx, row in enumerate(rows):
         for c_idx in range(cols):
             text = row[c_idx] if c_idx < len(row) else ""
-            p = table.cell(r_idx, c_idx).paragraphs[0]
+            cell = table.cell(r_idx, c_idx)
+            # Academic table style: light neutral gray header (#E8EAED) + pure white body rows
+            if r_idx == 0:
+                cell._tc.get_or_add_tcPr().append(parse_xml(f'<w:shd {nsdecls("w")} w:fill="E8EAED"/>'))
+            p = cell.paragraphs[0]
             run = p.add_run(re.sub(r"\*\*(.*?)\*\*", r"\1", text))
-            set_font(run, size=max(font_size - 1.0, 9.0), bold=(r_idx == 0))
+            set_font(run, size=max(font_size - 1.0, 9.0), bold=(r_idx == 0), color=(26, 26, 26))
 
 
 def convert(md_path: Path, docx_path: Path, body_size: float = 11.0):

@@ -25,6 +25,11 @@ description: Reproducible report generation skill for Solar Pro 4. Reads verifie
 - **언어**: `<한국어 또는 영문>` *(데이터마이닝은 영문 필수)*
 - **분량**: **최대 20쪽 이하** (글을 장황하게 늘리지 말고 핵심 표와 `matplotlib`/RDKit 그림 중심으로 간결하게 작성)
 - **글자 크기**: `<기본 10.5pt / 딥러닝기초는 본문 11pt 고정>`
+- **표 디자인 규칙 (AI 티 방지 — 학술지 표준)**:
+  - 모든 Word 표의 **제목 행(Header)만 연한 중립 회색(`#E8EAED`) + 짙은 먹색 굵은 글씨(`#1A1A1A`)**로 채우고, **본문 행은 모두 순백색(`#FFFFFF`)**으로 둔다.
+  - 진한 파란색 제목 행(`#1F4E79`)이나 흰색/연파랑 교차 줄무늬(zebra striping)를 절대 쓰지 않는다.
+- **시각화 디자인 규칙 (`scientific-visualization` 표준)**:
+  - `matplotlib` 그림은 **색맹 안전 학술지 팔레트(Okabe-Ito)**, 상·우측 테두리 제거(`despine`), `layout="constrained"`, 흰색 배경, **300 DPI** 고해상도로 출력한다.
 - **필수 포함 섹션**:
   1. 대상(질병·타겟 / 약물 / 조합) 선정 이유
   2. 사용 모델·데이터베이스 및 계산 제약 고려 사항
