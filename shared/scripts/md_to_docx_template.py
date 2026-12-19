@@ -61,6 +61,17 @@ def add_markdown_table(doc: Document, table_lines: list[str], font_size: float):
 
 def convert(md_path: Path, docx_path: Path, body_size: float = 11.0):
     doc = Document()
+    normal_style = doc.styles["Normal"]
+    normal_style.font.name = "Malgun Gothic"
+    normal_style.font.size = Pt(body_size)
+    rPr = normal_style._element.get_or_add_rPr()
+    rFonts = rPr.find(qn("w:rFonts"))
+    if rFonts is None:
+        rFonts = OxmlElement("w:rFonts")
+        rPr.append(rFonts)
+    rFonts.set(qn("w:eastAsia"), "Malgun Gothic")
+    rFonts.set(qn("w:ascii"), "Malgun Gothic")
+    rFonts.set(qn("w:hAnsi"), "Malgun Gothic")
     for section in doc.sections:
         section.top_margin = Inches(0.8)
         section.bottom_margin = Inches(0.8)
